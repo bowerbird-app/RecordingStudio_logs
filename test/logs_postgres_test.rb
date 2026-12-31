@@ -3,9 +3,11 @@
 require "test_helper"
 require "pg"
 require "support/postgres_connection"
+require "active_support/testing/time_helpers"
 
 class LogsPostgresTest < Minitest::Test
   include LogsPostgresConnection
+  include ActiveSupport::Testing::TimeHelpers
 
   VIEW_TABLE = "rs_logs_spec_views"
   DOWNLOAD_TABLE = "rs_logs_spec_downloads"
@@ -851,16 +853,21 @@ class LogsPostgresTest < Minitest::Test
   end
 
   def test_log_health_picks_up_cleanup_waiting_on_the_next_read
-    RecordingStudioLogs.maintain_partitions!
-    first = RecordingStudioLogs::Admin::Catalog.logs.find { |row| row.name == ViewLog.name }
-    assert_equal "OK", first.status
-    assert_equal 0, RecordingStudioLogs::Admin::Catalog.attention_count
+    # maintain_partitions! always keeps the previous month. On the last day of a
+    # 31-day month, 30.days retention treats that month as expired, so freeze
+    # mid-month where the previous month is still inside the window.
+    travel_to Time.utc(2026, 10, 15, 12) do
+      RecordingStudioLogs.maintain_partitions!
+      first = RecordingStudioLogs::Admin::Catalog.logs.find { |row| row.name == ViewLog.name }
+      assert_equal "OK", first.status
+      assert_equal 0, RecordingStudioLogs::Admin::Catalog.attention_count
 
-    expired_month
-    second = RecordingStudioLogs::Admin::Catalog.logs.find { |row| row.name == ViewLog.name }
+      expired_month
+      second = RecordingStudioLogs::Admin::Catalog.logs.find { |row| row.name == ViewLog.name }
 
-    assert_equal "Cleanup waiting", second.status
-    assert_equal 1, RecordingStudioLogs::Admin::Catalog.attention_count
+      assert_equal "Cleanup waiting", second.status
+      assert_equal 1, RecordingStudioLogs::Admin::Catalog.attention_count
+    end
   end
 
   def test_jobs_rebuild_real_rows

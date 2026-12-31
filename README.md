@@ -123,16 +123,16 @@ Screens register only when `RecordingStudioAdmin` is loaded. They are read-only,
 
 ## Dummy app
 
-The dummy app is a host, not a product. It registers a partitioned site-view log, daily press-kit and press-center summaries over those same rows, and an indefinite download-shaped log. It also has `legacy_download_logs`, an unpartitioned Downloadable-shaped table used only to prove copy-and-switch. Press centers do not have a gem. This dummy is that consumer. Admin is not mounted in the dummy; gem tests load Admin `v2.19.1` from the root bundle.
+The dummy app is a host, not a product. It registers a partitioned site-view log, daily press-kit and press-center summaries over those same rows, and an indefinite download-shaped log. It also has `legacy_download_logs`, an unpartitioned Downloadable-shaped table used only to prove copy-and-switch. Press centers do not have a gem. This dummy is that consumer. Admin is not mounted in the dummy; gem tests load Admin `v2.34.1` from the root bundle.
 
 Dummy pins:
 
-- dummy GitHub tag `v7.8.0` for Recording Studio
-- dummy GitHub tag `v0.56.0` for Accessible
-- dummy GitHub tag `v1.2.3` for Trashable
-- dummy GitHub tag `v0.16.1` for Root Switchable
-- dummy GitHub tag `v0.10.0` for Metrics
-- dummy GitHub tag `v0.8.0` for Cache
-- dummy GitHub tag `v0.2.0` for Flatpack
+- dummy GitHub tag `v7.17.0` for Recording Studio
+- dummy GitHub tag `v0.71.0` for Accessible
+- dummy GitHub tag `v1.3.4` for Trashable
+- dummy GitHub tag `v0.22.1` for Root Switchable
+- dummy GitHub tag `v0.12.0` for Metrics
+- dummy GitHub tag `v0.11.0` for Cache
+- dummy GitHub tag `v0.5.42` for Flatpack
 
 Boot instructions live in `.cursor/install.sh` and `test/dummy/README.md`. Sign in at `/users/sign_in` with `admin@admin.com` / `Password`.

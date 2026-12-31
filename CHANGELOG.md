@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-31
+
+### Changed
+- Development and dummy GitHub pins move to Recording Studio `v7.17.0` (`~> 7.17`), Metrics `v0.12.0` (`~> 0.12`), Accessible `v0.71.0` (`~> 0.71`), Trashable `v1.3.4` (`~> 1.3`), Cache `v0.11.0` (`~> 0.11`), Admin `v2.34.1` (`~> 2.34`), and Root Switchable `v0.22.1` (`~> 0.22`). Flatpack is `v0.5.42` (`~> 0.5`) in both Gemfiles.
+- Admin `2.34` needs `recording_studio_orderable` `v0.12.4`, so that git-only companion is now pinned in the root Gemfile (`~> 0.12`, `require: false`). Dummy does not load Admin.
+- These are development and test GitHub pins. Runtime gemspec floors stay `recording_studio >= 7.0`, `< 8.0` and `recording_studio_metrics >= 0.9.0`, `< 1.0`. Runtime dependencies of this gem are unchanged.
+- Dummy Gemfile loosens the exact `simplecov` `1.3.2` pin to `~> 1.3` so the lockfile can take `1.3.3`. Dummy also pins `net-ssh` `~> 7.3` so the patched `7.3.11` stays on the 7.3 line.
+- Root and dummy `.ruby-version` move from `3.3.12` to `3.3.14`.
+- Security: lockfile-only dependency updates (root: action_text-trix 2.1.19 → 2.1.21, crass 1.0.8 → 1.0.10, nokogiri 1.19.7 → 1.20.0, puma 8.0.2 → 8.2.1, rack 3.2.8 → 3.2.9, rdoc 8.1.0 → 8.2.0, simplecov 1.3.2 → 1.3.3, websocket-driver 0.9.0 → 0.9.2; dummy: action_text-trix 2.1.19 → 2.1.21, bootsnap 1.26.0 → 1.27.1, brakeman 8.1.0 → 8.1.1, crass 1.0.8 → 1.0.10, kamal 2.12.0 → 2.13.0, net-ssh 7.3.8 → 7.3.11, nokogiri 1.19.7 → 1.20.0, puma 8.1.1 → 8.2.1, rack 3.2.8 → 3.2.9, rdoc 8.1.0 → 8.2.0, simplecov 1.3.2 → 1.3.3, websocket-driver 0.9.0 → 0.9.2). Dummy `net-scp` 4.1.0 → 4.2.2 and `net-sftp` 4.0.0 → 4.2.1 moved with the `net-ssh` resolution.
+
+### Upgrade notes
+- No Logs migration and no gemspec floor change. Hosts MUST run the Recording Studio 7.4, 7.5 and 7.7 migrations if they have not.
+- Hosts that load Recording Studio 7.17 need FlatPack `>= 0.5.19`. Rebuild Tailwind after the FlatPack pin change.
+- Hosts that load Admin 2.34 also need Orderable `>= 0.12.4`, `< 1.0`.
+- See [UPGRADING.md](UPGRADING.md).
+
 ## [0.9.0] - 2026-11-19
 
 ### Changed
@@ -331,7 +347,8 @@ New addons copied from this template are born on Recording Studio 4.x.
 - Comprehensive README and documentation
 - Basic test suite with Minitest
 
-[Unreleased]: https://github.com/bowerbird-app/recording_studio_logs/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/bowerbird-app/recording_studio_logs/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/bowerbird-app/recording_studio_logs/compare/v0.9.0...v0.10.0
 [0.9.0]: https://github.com/bowerbird-app/recording_studio_logs/compare/v0.8.2...v0.9.0
 [0.8.2]: https://github.com/bowerbird-app/recording_studio_logs/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/bowerbird-app/recording_studio_logs/compare/v0.8.0...v0.8.1

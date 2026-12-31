@@ -1,3 +1,15 @@
+# Upgrade to 0.10.0
+
+No Logs migration. Gemspec floors stay `recording_studio >= 7.0`, `< 8.0` and `recording_studio_metrics >= 0.9.0`, `< 1.0`.
+
+Development and dummy GitHub pins move to Recording Studio `v7.17.0` (`~> 7.17`), Metrics `v0.12.0` (`~> 0.12`), Accessible `v0.71.0` (`~> 0.71`), Trashable `v1.3.4` (`~> 1.3`), Cache `v0.11.0` (`~> 0.11`), Admin `v2.34.1` (`~> 2.34`), and Root Switchable `v0.22.1` (`~> 0.22`). Flatpack is `v0.5.42` (`~> 0.5`) in both Gemfiles. Admin 2.34 needs Orderable `v0.12.4` (`~> 0.12`) in the root Gemfile.
+
+Move those pins together. Hosts MUST run the Recording Studio 7.4, 7.5 and 7.7 migrations if they have not. The dummy does not copy those migrations. Logs does not ship them.
+
+Hosts that load Recording Studio 7.17 need FlatPack `>= 0.5.19`. Rebuild Tailwind after the FlatPack pin change. Hosts that load Admin 2.34 also need Orderable `>= 0.12.4`, `< 1.0`.
+
+Dummy `simplecov` is `~> 1.3` (was exact `1.3.2`). Dummy `net-ssh` is `~> 7.3`. Root and dummy `.ruby-version` are `3.3.14`.
+
 # Upgrade to 0.9.0
 
 No Logs migration. Gemspec floors stay `recording_studio >= 7.0`, `< 8.0` and `recording_studio_metrics >= 0.9.0`, `< 1.0`.
